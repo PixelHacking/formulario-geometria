@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="it" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Formulario Geometria Figure Piane</title>
+  <link rel="preconnect" href="https://api.fontshare.com">
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700,900&f[]=boska@400,700&display=swap" rel="stylesheet">
+  <style>
+    :root, [data-theme="light"] {
+      --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.875rem);
+      --text-sm: clamp(0.875rem, 0.8rem + 0.35vw, 1rem);
+      --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+      --text-lg: clamp(1.125rem, 1rem + 0.75vw, 1.5rem);
+      --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2.25rem);
+      --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3rem);
+
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-5: 1.25rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-10: 2.5rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+
+      --color-bg: #f7f6f2;
+      --color-surface: #f9f8f5;
+      --color-surface-2: #fbfbf9;
+      --color-surface-offset: #f3f0ec;
+      --color-border: #d4d1ca;
+      --color-divider: #dcd9d5;
+      --color-text: #28251d;
+      --color-text-muted: #67655f;
+      --color-text-faint: #9d9a93;
+      --color-text-inverse: #f9f8f4;
+      --color-primary: #01696f;
+      --color-primary-hover: #0c4e54;
+      --color-primary-highlight: #d8ebea;
+      --color-success: #437a22;
+      --color-warning: #964219;
+      --color-blue: #006494;
+
+      --radius-sm: 0.375rem;
+      --radius-md: 0.75rem;
+      --radius-lg: 1rem;
+      --radius-xl: 1.5rem;
+      --radius-full: 9999px;
+
+      --shadow-sm: 0 1px 2px rgba(40, 37, 29, 0.06);
+      --shadow-md: 0 8px 24px rgba(40, 37, 29, 0.08);
+      --shadow-lg: 0 16px 40px rgba(40, 37, 29, 0.12);
+      --transition-interactive: 180ms cubic-bezier(0.16, 1, 0.3, 1);
+
+      --font-body: 'Satoshi', 'Inter', sans-serif;
+      --font-display: 'Boska', 'Georgia', serif;
+    }
+
+    [data-theme="dark"] {
+      --color-bg: #171614;
+      --color-surface: #1c1b19;
+      --color-surface-2: #201f1d;
+      --color-surface-offset: #242220;
+      --color-border: #393836;
+      --color-divider: #2d2c2a;
+      --color-text: #ece9e2;
+      --color-text-muted: #b1aea6;
+      --color-text-faint: #7f7c75;
+      --color-text-inverse: #1f1d1a;
+      --color-primary: #4f98a3;
+      --color-primary-hover: #69b4bf;
+      --color-primary-highlight: rgba(79, 152, 163, 0.14);
+      --color-success: #85bf62;
+      --color-warning: #d58a5b;
+      --color-blue: #7fb6dd;
+
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.2);
+      --shadow-md: 0 8px 24px rgba(0,0,0,0.3);
+      --shadow-lg: 0 16px 40px rgba(0,0,0,0.4);
+    }
+
+    * , *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: var(--font-body);
+      font-size: var(--text-base);
+      line-height: 1.6;
+      color: var(--color-text);
+      background:
+        radial-gradient(circle at top left, color-mix(in srgb, var(--color-primary) 10%, transparent), transparent 32%),
+        linear-gradient(180deg, var(--color-bg), var(--color-surface-offset));
+    }
+
+    img, svg { display: block; max-width: 100%; }
+    button, input, select { font: inherit; }
+    button {
+      cursor: pointer;
+      border: none;
+      transition: transform var(--transition-interactive), background var(--transition-interactive), color var(--transition-interactive), box-shadow var(--transition-interactive);
+    }
+    a { color: inherit; }
+    :focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: 3px;
+      border-radius: var(--radius-sm);
+    }
+
+    .skip-link {
+      position: absolute;
+      left: var(--space-4);
+      top: -3rem;
+      background: var(--color-primary);
+      color: var(--color-text-inverse);
+      padding: var(--space-2) var(--space-4);
+      border-radius: var(--radius-full);
+      z-index: 100;
+    }
+    .skip-link:focus { top: var(--space-4); }
+
+    .shell {
+      width: min(1180px, calc(100% - 2rem));
+      margin: 0 auto;
+      padding: var(--space-5) 0 var(--space-12);
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding: var(--space-4) 0 var(--space-8);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      width: 2.75rem;
+      height: 2.75rem;
+      padding: 0.45rem;
+      border-radius: var(--radius-lg);
+      background: var(--color-primary-highlight);
+      color: var(--color-primary);
+      box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--color-primary) 20%, var(--color-border));
+    }
+
+    .brand-text strong {
+      display: block;
+      font-size: var(--text-sm);
+      letter-spacing: 0.02em;
+    }
+
+    .brand-text span {
+      display: block;
+      font-size: var(--text-xs);
+      color: var(--color-text-muted);
+    }
+
+    .theme-toggle {
+      min-width: 44px;
+      min-height: 44px;
+      border-radius: var(--radius-full);
+      background: var(--color-surface);
+      color: var(--color-text);
+      border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+      box-shadow: var(--shadow-sm);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .theme-toggle:hover { transform: translateY(-1px); }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: var(--space-8);
+      align-items: stretch;
+      margin-bottom: var(--space-8);
+    }
+
+    .hero-card, .panel, .shape-card, .formula-card {
+      background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+      border: 1px solid color-mix(in srgb, var(--color-text) 11%, transparent);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-md);
+      backdrop-filter: blur(10px);
+    }
+
+    .hero-card {
+      padding: clamp(var(--space-6), 4vw, var(--space-10));
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      min-height: 22rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      inset: auto -4rem -5rem auto;
+      width: 13rem;
+      height: 13rem;
+      background: radial-gradient(circle, color-mix(in srgb, var(--color-primary) 18%, transparent), transparent 68%);
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      padding: 0.45rem 0.8rem;
+      border-radius: var(--radius-full);
+      background: var(--color-primary-highlight);
+      color: var(--color-primary);
+      font-size: var(--text-xs);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      width: fit-content;
+      margin-bottom: var(--space-4);
+    }
+
+    h1 {
+      margin: 0 0 var(--space-4);
+      font-family: var(--font-display);
+      font-size: var(--text-2xl);
+      line-height: 1.02;
+      max-width: 12ch;
+    }
+
+    .hero p {
+      margin: 0 0 var(--space-5);
+      color: var(--color-text-muted);
+      max-width: 55ch;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-3);
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-full);
+      font-weight: 700;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-2);
+    }
+
+    .btn-primary {
+      background: var(--color-primary);
+      color: var(--color-text-inverse);
+      box-shadow: var(--shadow-sm);
+    }
+    .btn-primary:hover { background: var(--color-primary-hover); }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--color-text);
+      border: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+    }
+    .btn-secondary:hover { background: var(--color-surface-offset); }
+
+    .stats {
+      padding: var(--space-6);
+      display: grid;
+      grid-template-rows: auto auto 1fr;
+      gap: var(--space-4);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-3);
+    }
+
+    .mini-card {
+      padding: var(--space-4);
+      border-radius: var(--radius-lg);
+      background: var(--color-surface-2);
+      border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
+    }
+
+    .mini-card strong {
+      display: block;
+      font-size: var(--text-lg);
+      line-height: 1.1;
+      margin-top: var(--space-2);
+    }
+
+    .mini-card span, .stats small {
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+      gap: var(--space-8);
+      align-items: start;
+    }
+
+    .panel {
+      padding: var(--space-6);
+    }
+
+    .panel h2 {
+      margin: 0 0 var(--space-2);
+      font-size: var(--text-xl);
+      line-height: 1.1;
+    }
+
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: var(--space-4);
+      margin-bottom: var(--space-5);
+    }
+
+    .panel-head p {
+      margin: 0;
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: var(--space-5);
+    }
+
+    .field label, .field legend {
+      display: block;
+      margin-bottom: var(--space-2);
+      font-size: var(--text-sm);
+      font-weight: 700;
+    }
+
+    select, input {
+      width: 100%;
+      min-height: 48px;
+      padding: 0.85rem 0.95rem;
+      border-radius: var(--radius-md);
+      border: 1px solid color-mix(in srgb, var(--color-text) 14%, transparent);
+      background: var(--color-surface-2);
+      color: var(--color-text);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    }
+
+    fieldset {
+      margin: 0;
+      padding: 0;
+      border: none;
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .dynamic-fields {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-4);
+    }
+
+    .helper {
+      margin-top: var(--space-2);
+      color: var(--color-text-muted);
+      font-size: var(--text-xs);
+    }
+
+    .result-box {
+      padding: var(--space-5);
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--color-primary) 8%, var(--color-surface-2)), var(--color-surface-2));
+      border: 1px solid color-mix(in srgb, var(--color-primary) 18%, transparent);
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .result-main {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: var(--space-3);
+    }
+
+    .result-tile {
+      padding: var(--space-4);
+      background: color-mix(in srgb, var(--color-surface) 92%, transparent);
+      border-radius: var(--radius-lg);
+      border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+    }
+
+    .result-tile span {
+      display: block;
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-2);
+    }
+
+    .result-tile strong {
+      font-size: var(--text-lg);
+      line-height: 1.1;
+    }
+
+    .shape-preview {
+      display: grid;
+      gap: var(--space-5);
+      position: sticky;
+      top: var(--space-4);
+    }
+
+    .shape-card {
+      padding: var(--space-6);
+      min-height: 22rem;
+      display: grid;
+      gap: var(--space-4);
+    }
+
+    .shape-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-4);
+    }
+
+    .shape-header h3 {
+      margin: 0;
+      font-size: var(--text-lg);
+    }
+
+    .badge {
+      padding: 0.35rem 0.7rem;
+      border-radius: var(--radius-full);
+      background: var(--color-primary-highlight);
+      color: var(--color-primary);
+      font-size: var(--text-xs);
+      font-weight: 700;
+    }
+
+    .svg-wrap {
+      aspect-ratio: 16 / 10;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(180deg, color-mix(in srgb, var(--color-primary) 5%, var(--color-surface-2)), var(--color-surface-offset));
+      border: 1px dashed color-mix(in srgb, var(--color-text) 16%, transparent);
+      display: grid;
+      place-items: center;
+      padding: var(--space-4);
+    }
+
+    .shape-meta {
+      display: grid;
+      gap: var(--space-3);
+    }
+
+    .shape-meta p {
+      margin: 0;
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+    }
+
+    .formula-strip {
+      display: grid;
+      gap: var(--space-3);
+      margin-top: var(--space-2);
+    }
+
+    .formula-card {
+      padding: var(--space-5);
+    }
+
+    .formula-card h3 {
+      margin: 0 0 var(--space-4);
+      font-size: var(--text-lg);
+    }
+
+    .formula-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-3);
+    }
+
+    .formula-item {
+      padding: var(--space-4);
+      border-radius: var(--radius-lg);
+      background: var(--color-surface-2);
+      border: 1px solid color-mix(in srgb, var(--color-text) 10%, transparent);
+    }
+
+    .formula-item span {
+      display: block;
+      font-size: var(--text-xs);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--color-text-muted);
+      margin-bottom: var(--space-2);
+    }
+
+    .formula-item code {
+      font-size: var(--text-sm);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      color: var(--color-text);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .tips {
+      margin-top: var(--space-8);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-4);
+    }
+
+    .tip {
+      padding: var(--space-5);
+      border-radius: var(--radius-lg);
+      background: color-mix(in srgb, var(--color-surface) 88%, transparent);
+      border: 1px solid color-mix(in srgb, var(--color-text) 11%, transparent);
+    }
+
+    .tip strong {
+      display: block;
+      margin-bottom: var(--space-2);
+      font-size: var(--text-sm);
+    }
+
+    .tip p {
+      margin: 0;
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+    }
+
+    .footer-note {
+      margin-top: var(--space-8);
+      color: var(--color-text-muted);
+      font-size: var(--text-sm);
+      text-align: center;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 980px) {
+      .hero, .layout, .tips { grid-template-columns: 1fr; }
+      .shape-preview { position: static; }
+    }
+
+    @media (max-width: 720px) {
+      .shell { width: min(100% - 1rem, 100%); }
+      .topbar { padding-bottom: var(--space-6); }
+      .hero-card, .panel, .shape-card, .formula-card, .tip { padding: var(--space-5); }
+      .dynamic-fields, .result-main, .formula-list, .stats-grid { grid-template-columns: 1fr; }
+      h1 { max-width: 100%; }
+      .panel-head, .shape-header { align-items: start; flex-direction: column; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#contenuto" class="skip-link">Salta al contenuto</a>
+
+  <div class="shell">
+    <header class="topbar">
+      <a href="#" class="brand" aria-label="Formulario geometria figure piane">
+        <svg class="brand-mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <path d="M12 44L24 14H40L52 44H12Z" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M24 14L32 44L40 14" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M18 32H46" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <div class="brand-text">
+          <strong>Figure piane</strong>
+          <span>Formulario interattivo di geometria</span>
+        </div>
+      </a>
+
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Passa al tema scuro">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </header>
+
+    <main id="contenuto">
+      <section class="hero">
+        <div class="hero-card">
+          <span class="eyebrow">studio rapido</span>
+          <h1>Web app sul formulario di geometria delle figure piane</h1>
+          <p>Scegli una figura, inserisci le misure e ottieni subito perimetro, area e formule principali. È pensata per ripassare velocemente e controllare i calcoli mentre studi.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#calcolatore">Apri il formulario</a>
+            <a class="btn btn-secondary" href="#formule">Vedi tutte le formule</a>
+          </div>
+        </div>
+
+        <aside class="stats hero-card stats" aria-label="Panoramica">
+          <div>
+            <span class="eyebrow">contenuti</span>
+            <h2 style="margin:0;font-size:var(--text-xl);line-height:1.1;">7 figure da ripassare</h2>
+          </div>
+          <div class="stats-grid">
+            <div class="mini-card"><span>Quadrilateri</span><strong>5</strong></div>
+            <div class="mini-card"><span>Formule vive</span><strong>14</strong></div>
+            <div class="mini-card"><span>Input guidati</span><strong>su misura</strong></div>
+            <div class="mini-card"><span>Uso</span><strong>da mobile</strong></div>
+          </div>
+          <small>Figure incluse: quadrato, rettangolo, triangolo, cerchio, parallelogramma, rombo e trapezio.</small>
+        </aside>
+      </section>
+
+      <section class="layout" id="calcolatore">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2>Calcolatore</h2>
+              <p>Inserisci solo i dati richiesti dalla figura selezionata.</p>
+            </div>
+            <span class="badge">interattivo</span>
+          </div>
+
+          <form class="form-grid" id="geometryForm">
+            <div class="field">
+              <label for="shapeSelect">Figura piana</label>
+              <select id="shapeSelect" name="shape">
+                <option value="quadrato">Quadrato</option>
+                <option value="rettangolo">Rettangolo</option>
+                <option value="triangolo">Triangolo</option>
+                <option value="cerchio">Cerchio</option>
+                <option value="parallelogramma">Parallelogramma</option>
+                <option value="rombo">Rombo</option>
+                <option value="trapezio">Trapezio</option>
+              </select>
+              <p class="helper">Usa numeri positivi, ad esempio 5 oppure 7.5.</p>
+            </div>
+
+            <fieldset>
+              <legend>Dati necessari</legend>
+              <div id="dynamicFields" class="dynamic-fields"></div>
+            </fieldset>
+
+            <div class="result-box" aria-live="polite">
+              <div>
+                <strong style="display:block;font-size:var(--text-lg);margin-bottom:var(--space-1);">Risultato</strong>
+                <div id="resultText" style="color:var(--color-text-muted);">Compila i campi per vedere i calcoli.</div>
+              </div>
+              <div class="result-main">
+                <div class="result-tile">
+                  <span>Perimetro</span>
+                  <strong id="perimeterValue">-</strong>
+                </div>
+                <div class="result-tile">
+                  <span>Area</span>
+                  <strong id="areaValue">-</strong>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+
+        <aside class="shape-preview">
+          <div class="shape-card">
+            <div class="shape-header">
+              <div>
+                <h3 id="shapeName">Quadrato</h3>
+                <p id="shapeDescription" style="margin:0;color:var(--color-text-muted);font-size:var(--text-sm);">Tutti i lati sono uguali.</p>
+              </div>
+              <span class="badge" id="shapeTag">4 lati</span>
+            </div>
+            <div class="svg-wrap">
+              <svg id="shapeSvg" viewBox="0 0 240 150" width="240" height="150" aria-hidden="true"></svg>
+            </div>
+            <div class="shape-meta">
+              <p id="shapeHint">Inserisci il lato per calcolare perimetro e area.</p>
+            </div>
+          </div>
+
+          <div class="formula-card" id="formule">
+            <h3>Formula essenziale</h3>
+            <div class="formula-strip" id="quickFormula"></div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="formula-strip" style="margin-top:var(--space-8);">
+        <div class="formula-card">
+          <h3>Formulario completo</h3>
+          <div class="formula-list" id="fullFormulaList"></div>
+        </div>
+      </section>
+
+      <section class="tips" aria-label="Suggerimenti di studio">
+        <article class="tip">
+          <strong>Controlla le unità</strong>
+          <p>Se i lati sono in centimetri, il perimetro sarà in cm e l'area in cm².</p>
+        </article>
+        <article class="tip">
+          <strong>Area e perimetro</strong>
+          <p>Il perimetro misura il contorno, l'area misura la superficie interna.</p>
+        </article>
+        <article class="tip">
+          <strong>Triangolo e trapezio</strong>
+          <p>L'altezza serve per l'area, ma non basta da sola per trovare il perimetro.</p>
+        </article>
+      </section>
+
+      <p class="footer-note">Realizzata per il ripasso scolastico, con layout responsive e tema chiaro/scuro.</p>
+    </main>
+  </div>
+
+  <script>
+    const formulas = {
+      quadrato: {
+        name: 'Quadrato',
+        description: 'Tutti i lati sono uguali.',
+        tag: '4 lati',
+        hint: 'Inserisci il lato per calcolare perimetro e area.',
+        fields: [
+          { key: 'lato', label: 'Lato', placeholder: 'Es. 6' }
+        ],
+        formulas: [
+          { title: 'Perimetro', text: 'P = 4 × l' },
+          { title: 'Area', text: 'A = l × l' }
+        ],
+        calc: ({ lato }) => ({ perimeter: 4 * lato, area: lato * lato }),
+        svg: () => `
+          <rect x="55" y="20" width="90" height="90" rx="10" fill="none" stroke="currentColor" stroke-width="4"/>
+          <line x1="55" y1="118" x2="145" y2="118" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <text x="100" y="140" text-anchor="middle" font-size="14" fill="currentColor">l</text>
+        `
+      },
+      rettangolo: {
+        name: 'Rettangolo',
+        description: 'I lati opposti sono uguali e paralleli.',
+        tag: '4 lati',
+        hint: 'Servono base e altezza.',
+        fields: [
+          { key: 'base', label: 'Base', placeholder: 'Es. 8' },
+          { key: 'altezza', label: 'Altezza', placeholder: 'Es. 5' }
+        ],
+        formulas: [
+          { title: 'Perimetro', text: 'P = 2 × (b + h)' },
+          { title: 'Area', text: 'A = b × h' }
+        ],
+        calc: ({ base, altezza }) => ({ perimeter: 2 * (base + altezza), area: base * altezza }),
+        svg: () => `
+          <rect x="35" y="28" width="150" height="72" rx="10" fill="none" stroke="currentColor" stroke-width="4"/>
+          <line x1="35" y1="112" x2="185" y2="112" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <line x1="196" y1="28" x2="196" y2="100" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+          <text x="110" y="135" text-anchor="middle" font-size="14" fill="currentColor">b</text>
+          <text x="210" y="67" text-anchor="middle" font-size="14" fill="currentColor">h</text>
+        `
+      },
+      triangolo: {
+        name: 'Triangolo',
+        description: 'Ha tre lati; per l\'area serve la base con la sua altezza.',
+        tag: '3 lati',
+        hint: 'Per il perimetro servono tutti e 3 i lati.',
+        fields: [
+          { key: 'base', label: 'Base', placeholder: 'Es. 10' },
+          { key: 'altezza', label: 'Altezza', placeholder: 'Es. 4' },
+          { key: 'lato1', label: 'Lato 1', placeholder: 'Es. 6' },
+          { key: 'lato2', label: 'Lato 2', placeholder: 'Es. 7' }
+        ],
+        formulas: [
+          { title: 'Perimetro', text: 'P = b + l1 + l2' },
+          { title: 'Area', text: 'A = (b × h) ÷ 2' }
+        ],
+        calc: ({ base, altezza, lato1, lato2 }) => ({ perimeter: base + lato1 + lato2, area: (base * altezza) / 2 }),
+        svg: () => `
+          <polygon points="40,112 200,112 118,28" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+          <line x1="118" y1="28" x2="118" y2="112" stroke="currentColor" stroke-width="3" stroke-dasharray="6 6"/>
+          <text x="120" y="66" text-anchor="start" font-size="14" fill="currentColor">h</text>
+          <text x="120" y="138" text-anchor="middle" font-size="14" fill="currentColor">b</text>
+        `
+      },
+      cerchio: {
+        name: 'Cerchio',
+        description: 'Tutti i punti della circonferenza sono alla stessa distanza dal centro.',
+        tag: 'curva chiusa',
+        hint: 'Usa il raggio e considera π ≈ 3,1416.',
+        fields: [
+          { key: 'raggio', label: 'Raggio', placeholder: 'Es. 4' }
+        ],
+        formulas: [
+          { title: 'Circonferenza', text: 'C = 2 × π × r' },
+          { title: 'Area', text: 'A = π × r²' }
+        ],
+        calc: ({ raggio }) => ({ perimeter: 2 * Math.PI * raggio, area: Math.PI * raggio * raggio, perimeterLabel: 'Circonferenza' }),
+        svg: () => `
+          <circle cx="118" cy="74" r="46" fill="none" stroke="currentColor" stroke-width="4"/>
+          <line x1="118" y1="74" x2="164" y2="74" stroke="currentColor" stroke-width="3"/>
+          <circle cx="118" cy="74" r="4" fill="currentColor"/>
+          <text x="143" y="66" text-anchor="middle" font-size="14" fill="currentColor">r</text>
+        `
+      },
+      parallelogramma: {
+        name: 'Parallelogramma',
+        description: 'I lati opposti sono paralleli e uguali.',
+        tag: '4 lati',
+        hint: 'Servono base, lato obliquo e altezza.',
+        fields: [
+          { key: 'base', label: 'Base', placeholder: 'Es. 9' },
+          { key: 'lato', label: 'Lato obliquo', placeholder: 'Es. 6' },
+          { key: 'altezza', label: 'Altezza', placeholder: 'Es. 4' }
+        ],
+        formulas: [
+          { title: 'Perimetro', text: 'P = 2 × (b + l)' },
+          { title: 'Area', text: 'A = b × h' }
+        ],
+        calc: ({ base, lato, altezza }) => ({ perimeter: 2 * (base + lato), area: base * altezza }),
+        svg: () => `
+          <polygon points="55,102 175,102 145,42 25,42" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+          <line x1="55" y1="102" x2="55" y2="42" stroke="currentColor" stroke-width="3" stroke-dasharray="6 6"/>
+          <text x="112" y="126" text-anchor="middle" font-size="14" fill="currentColor">b</text>
+          <text x="64" y="72" text-anchor="middle" font-size="14" fill="currentColor">h</text>
+        `
+      },
+      rombo: {
+        name: 'Rombo',
+        description: 'Ha quattro lati uguali; l\'area si trova con le diagonali.',
+        tag: '4 lati uguali',
+        hint: 'Servono lato, diagonale maggiore e diagonale minore.',
+        fields: [
+          { key: 'lato', label: 'Lato', placeholder: 'Es. 5' },
+          { key: 'diagMaggiore', label: 'Diagonale maggiore', placeholder: 'Es. 10' },
+          { key: 'diagMinore', label: 'Diagonale minore', placeholder: 'Es. 6' }
+        ],
+        formulas: [
+          { title: 'Perimetro', text: 'P = 4 × l' },
+          { title: 'Area', text: 'A = (D × d) ÷ 2' }
+        ],
+        calc: ({ lato, diagMaggiore, diagMinore }) => ({ perimeter: 4 * lato, area: (diagMaggiore * diagMinore) / 2 }),
+        svg: () => `
+          <polygon points="118,22 192,74 118,126 44,74" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+          <line x1="118" y1="22" x2="118" y2="126" stroke="currentColor" stroke-width="3" stroke-dasharray="6 6"/>
+          <line x1="44" y1="74" x2="192" y2="74" stroke="currentColor" stroke-width="3" stroke-dasharray="6 6"/>
+          <text x="129" y="50" font-size="14" fill="currentColor">D</text>
+          <text x="150" y="68" font-size="14" fill="currentColor">d</text>
+        `
+      },
+      trapezio: {
+        name: 'Trapezio',
+        description: 'Ha una coppia di lati paralleli: base maggiore e base minore.',
+        tag: '4 lati',
+        hint: 'Per il perimetro servono anche i due lati obliqui.',
+        fields: [
+          { key: 'baseMaggiore', label: 'Base maggiore', placeholder: 'Es. 12' },
+          { key: 'baseMinore', label: 'Base minore', placeholder: 'Es. 7' },
+          { key: 'altezza', label: 'Altezza', placeholder: 'Es. 5' },
+          { key: 'lato1', label: 'Lato obliquo 1', placeholder: 'Es. 6' },
+          { key: 'lato2', label: 'Lato obliquo 2', placeholder: 'Es. 6' }
+        ],
+        formulas: [
+          { title: 'Perimetro', text: 'P = B + b + l1 + l2' },
+          { title: 'Area', text: 'A = ((B + b) × h) ÷ 2' }
+        ],
+        calc: ({ baseMaggiore, baseMinore, altezza, lato1, lato2 }) => ({ perimeter: baseMaggiore + baseMinore + lato1 + lato2, area: ((baseMaggiore + baseMinore) * altezza) / 2 }),
+        svg: () => `
+          <polygon points="40,108 202,108 162,42 80,42" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
+          <line x1="80" y1="42" x2="80" y2="108" stroke="currentColor" stroke-width="3" stroke-dasharray="6 6"/>
+          <text x="120" y="34" text-anchor="middle" font-size="14" fill="currentColor">b</text>
+          <text x="121" y="132" text-anchor="middle" font-size="14" fill="currentColor">B</text>
+          <text x="91" y="76" text-anchor="middle" font-size="14" fill="currentColor">h</text>
+        `
+      }
+    };
+
+    const shapeSelect = document.getElementById('shapeSelect');
+    const dynamicFields = document.getElementById('dynamicFields');
+    const perimeterValue = document.getElementById('perimeterValue');
+    const areaValue = document.getElementById('areaValue');
+    const resultText = document.getElementById('resultText');
+    const quickFormula = document.getElementById('quickFormula');
+    const fullFormulaList = document.getElementById('fullFormulaList');
+    const shapeName = document.getElementById('shapeName');
+    const shapeDescription = document.getElementById('shapeDescription');
+    const shapeTag = document.getElementById('shapeTag');
+    const shapeHint = document.getElementById('shapeHint');
+    const shapeSvg = document.getElementById('shapeSvg');
+    const themeToggle = document.querySelector('[data-theme-toggle]');
+    const html = document.documentElement;
+
+    function formatNumber(value) {
+      if (!Number.isFinite(value)) return '-';
+      const rounded = Math.round(value * 100) / 100;
+      return rounded.toLocaleString('it-IT', { maximumFractionDigits: 2 });
+    }
+
+    function createField(field) {
+      return `
+        <div class="field">
+          <label for="${field.key}">${field.label}</label>
+          <input id="${field.key}" name="${field.key}" type="number" min="0" step="any" placeholder="${field.placeholder}" inputmode="decimal" />
+        </div>
+      `;
+    }
+
+    function renderFormulaBlocks(target, formulaItems) {
+      target.innerHTML = formulaItems.map(item => `
+        <div class="formula-item">
+          <span>${item.title}</span>
+          <code>${item.text}</code>
+        </div>
+      `).join('');
+    }
+
+    function renderShape(shapeKey) {
+      const shape = formulas[shapeKey];
+      dynamicFields.innerHTML = shape.fields.map(createField).join('');
+      shapeName.textContent = shape.name;
+      shapeDescription.textContent = shape.description;
+      shapeTag.textContent = shape.tag;
+      shapeHint.textContent = shape.hint;
+      shapeSvg.innerHTML = shape.svg();
+      renderFormulaBlocks(quickFormula, shape.formulas);
+      perimeterValue.textContent = '-';
+      areaValue.textContent = '-';
+      resultText.textContent = 'Compila i campi per vedere i calcoli.';
+      document.querySelectorAll('#dynamicFields input').forEach(input => {
+        input.addEventListener('input', updateResult);
+      });
+    }
+
+    function collectValues(shapeKey) {
+      const shape = formulas[shapeKey];
+      const values = {};
+      for (const field of shape.fields) {
+        const input = document.getElementById(field.key);
+        const raw = input.value.trim();
+        if (!raw) return null;
+        const value = Number(raw.replace(',', '.'));
+        if (!Number.isFinite(value) || value <= 0) return 'error';
+        values[field.key] = value;
+      }
+      return values;
+    }
+
+    function updateResult() {
+      const shapeKey = shapeSelect.value;
+      const shape = formulas[shapeKey];
+      const values = collectValues(shapeKey);
+
+      if (values === null) {
+        perimeterValue.textContent = '-';
+        areaValue.textContent = '-';
+        resultText.textContent = 'Compila tutti i campi per ottenere il risultato.';
+        return;
+      }
+
+      if (values === 'error') {
+        perimeterValue.textContent = '-';
+        areaValue.textContent = '-';
+        resultText.textContent = 'Inserisci solo misure positive e maggiori di zero.';
+        return;
+      }
+
+      const result = shape.calc(values);
+      const perimeterLabel = result.perimeterLabel || 'Perimetro';
+      document.querySelector('.result-tile span').textContent = perimeterLabel;
+      perimeterValue.textContent = formatNumber(result.perimeter);
+      areaValue.textContent = formatNumber(result.area);
+      resultText.textContent = `${shape.name}: ${perimeterLabel.toLowerCase()} = ${formatNumber(result.perimeter)}, area = ${formatNumber(result.area)}.`;
+    }
+
+    function renderFullFormulaList() {
+      const allItems = Object.entries(formulas).flatMap(([, shape]) =>
+        shape.formulas.map(item => ({
+          title: `${shape.name} · ${item.title}`,
+          text: item.text
+        }))
+      );
+      renderFormulaBlocks(fullFormulaList, allItems);
+    }
+
+    function updateThemeIcon(theme) {
+      themeToggle.setAttribute('aria-label', theme === 'dark' ? 'Passa al tema chiaro' : 'Passa al tema scuro');
+      themeToggle.innerHTML = theme === 'dark'
+        ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="5"></circle><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"></path></svg>'
+        : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>';
+    }
+
+    (function initTheme() {
+      const initialTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      html.setAttribute('data-theme', initialTheme);
+      updateThemeIcon(initialTheme);
+    })();
+
+    themeToggle.addEventListener('click', () => {
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      updateThemeIcon(next);
+    });
+
+    shapeSelect.addEventListener('change', () => renderShape(shapeSelect.value));
+
+    renderFullFormulaList();
+    renderShape('quadrato');
+  </script>
+</body>
+</html>
